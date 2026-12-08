@@ -1,5 +1,6 @@
 import { mountHeroWarble } from './hero-warble.mjs';
 import { approach, chapterProgress } from './scroll-motion.mjs';
+import { createStoryMorph } from './story-morph.mjs';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
@@ -167,22 +168,8 @@ function setupStory() {
   let tick = 0;
   let lastTime = 0;
   let active = true;
-  const count = innerWidth < 700 ? 520 : 950;
-  const shapes = [[], [], []];
-  for (let i = 0; i < count; i++) {
-    const t = i / (count - 1);
-    const angle = i * 2.399963;
-    const y = 1 - t * 2;
-    const radius = Math.sqrt(Math.max(0, 1 - y * y));
-    shapes[0].push([Math.cos(angle) * radius, y, Math.sin(angle) * radius]);
-    const row = Math.floor(i / 30);
-    const x = (i % 30) / 29 * 2 - 1;
-    const z = row / Math.ceil(count / 30) * 2 - 1;
-    shapes[1].push([x * 1.4, Math.sin(x * 4 + z * 3) * 0.35 + z * 0.6, z * 0.5]);
-    const a = t * Math.PI * 9;
-    const rung = (i % 10) / 9;
-    shapes[2].push([Math.sin(a) * 0.6 * (1 - rung * 2), (t - 0.5) * 2.5, Math.cos(a) * 0.6 * (1 - rung * 2)]);
-  }
+  const count = innerWidth < 700 ? 560 : 960;
+  const shapes = createStoryMorph(count);
   const counter = document.querySelector('.story-position');
   function syncChapters(){
     const index=Math.round(progress);
@@ -210,32 +197,47 @@ function setupStory() {
     const next=approach(progress,targetProgress,dt,22);
     if(next!==progress){progress=next;syncChapters();}
     ctx.clearRect(0, 0, width, height);
-    // Keep the three graphic forms independent of the number of employers.
+    // Move the same dots backward through the butterfly, chrysalis, and caterpillar.
+    // The number of forms is independent of the number of experience chapters.
     const shapeProgress = progress / lastChapter * (shapes.length - 1);
     const from = Math.min(shapes.length - 2, Math.floor(shapeProgress));
     const to = from + 1;
     const mix = clamp(shapeProgress - from);
     const eased = mix * mix * (3 - 2 * mix);
-    const rotation = tick * 0.06 + shapeProgress * 0.3;
-    const size = Math.min(width, height) * 0.31;
-    const points = [];
-    for (let i = 0; i < count; i++) {
-      const a = shapes[from][i];
-      const b = shapes[to][i];
-      const x = a[0] + (b[0] - a[0]) * eased;
-      const y = a[1] + (b[1] - a[1]) * eased;
-      const z = a[2] + (b[2] - a[2]) * eased;
-      const px = x * Math.cos(rotation) + z * Math.sin(rotation);
-      const pz = -x * Math.sin(rotation) + z * Math.cos(rotation);
-      points.push([width * 0.5 + px * size, height * 0.48 + y * size, pz]);
-    }
-    points.sort((a, b) => a[2] - b[2]);
-    for (const p of points) {
-      const alpha = clamp(0.25 + (p[2] + 1) * 0.34);
-      ctx.fillStyle = `rgba(235,235,235,${alpha})`;
+    const size = Math.min(width, height) * 0.41;
+    const flutter = (1 - clamp(shapeProgress)) * .06 * (.5 + .5 * Math.sin(tick * 3.2));
+    const crawl = clamp(shapeProgress - 1);
+    const scatter = Math.sin(Math.PI * eased) * .025;
+    // Four batched fills avoid a color change and a draw call for every dot.
+    for (let group = 0; group < 4; group++) {
+      ctx.fillStyle = `rgba(235,235,235,${.44 + group * .085})`;
       ctx.beginPath();
-      ctx.arc(p[0], p[1], 1.1 + (p[2] + 1) * 0.48, 0, Math.PI * 2);
+      for (let i = group; i < count; i += 4) {
+        const a = shapes[from][i];
+        const b = shapes[to][i];
+        let x = a[0] + (b[0] - a[0]) * eased;
+        let y = a[1] + (b[1] - a[1]) * eased;
+        x = x * (1 - flutter) + Math.sin(i * 8.37 + tick) * scatter;
+        y += Math.cos(i * 4.11 + tick * .6) * scatter +
+          Math.sin(tick * 2.5 + x * 5) * .012 * crawl;
+        const z = a[2] + (b[2] - a[2]) * eased;
+        const radius = .95 + (i % 5) * .16 + (z + .2) * .42;
+        ctx.moveTo(width * .5 + x * size + radius, height * .48 + y * size);
+        ctx.arc(width * .5 + x * size, height * .48 + y * size, radius, 0, Math.PI * 2);
+      }
       ctx.fill();
+    }
+    // A single outlined eye identifies the caterpillar's head as it settles.
+    const eyeOpacity = clamp((shapeProgress - 1.5) * 2);
+    if (eyeOpacity) {
+      ctx.beginPath();
+      ctx.arc(width * .5 + .86 * size, height * .48 + .025 * size,
+        Math.max(2.8, size * .024), 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(25,25,25,${eyeOpacity})`;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(235,235,235,${eyeOpacity * .8})`;
+      ctx.lineWidth = Math.max(1, size * .005);
+      ctx.stroke();
     }
     frame = requestAnimationFrame(draw);
   }
