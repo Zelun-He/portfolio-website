@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/lab/modern/overused-grotesk-book.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/lab/modern/modern.css">
-  <link rel="stylesheet" href="/lab/modern/engineering.css?v=dashmaids-20261208">
+  <link rel="stylesheet" href="/lab/modern/engineering.css?v=dashmaids-stack-20261208">
   <link rel="stylesheet" href="/lab/modern/showcase.css?v=ignite-dashmaids-20261208">
   <link rel="stylesheet" href="/lab/modern/footer.css?v=static-name-20261110">
   <link rel="stylesheet" href="/lab/modern/hero.css?v=hierarchy-20261105">
@@ -26,6 +26,7 @@
     }
   </script>
   <script type="module" src="/lab/modern/hero-actions.mjs"></script>
+  <script type="module" src="/lab/modern/case-compare.mjs?v=dashmaids-stack-20261208"></script>
   <script type="module" src="/lab/modern/effects.mjs?v=four-chapters-20261110" onerror="document.documentElement.classList.remove('story-pending')"></script>
   <script type="module" src="/lab/modern/modern.mjs?v=ignite-20261208" onerror="document.documentElement.classList.remove('gallery-pending')"></script>
 </head>
@@ -208,14 +209,19 @@
             <p class="project-description">I redesigned the Dashmaids website end to end, creating a more cohesive way to explore cleaning services and request an instant price. These homepage captures show one part of the broader redesign.</p>
           </header>
           <div class="case-visual dashmaids-comparison" role="group" aria-label="Dashmaids homepage before and after the redesign">
-            <figure class="dashmaids-comparison-panel">
+            <div class="dashmaids-comparison-controls" hidden>
+              <p>Compare the homepages <span>· Click either image to swap</span></p>
+              <div role="group" aria-label="Choose the front image"><button type="button" data-compare-view="before" aria-pressed="false">Before</button><button type="button" data-compare-view="after" aria-pressed="true">Redesign</button></div>
+              <span class="sr-only" role="status" aria-live="polite"></span>
+            </div>
+            <figure class="dashmaids-comparison-panel" data-version="before">
               <div class="dashmaids-comparison-label"><span>01 / Before</span><a href="/Images/dashmaids-before.webp" target="_blank" rel="noopener noreferrer">Open full size ↗</a></div>
-              <a class="dashmaids-comparison-image" href="/Images/dashmaids-before.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the previous Dashmaids homepage screenshot at full size"><img src="/Images/dashmaids-before.webp" alt="Previous Dashmaids homepage with a text-heavy hero, a family photo collage, and a separate quote button" width="2048" height="1178" loading="lazy" decoding="async"></a>
+              <div class="dashmaids-comparison-image"><img src="/Images/dashmaids-before.webp" alt="Previous Dashmaids homepage with a text-heavy hero, a family photo collage, and a separate quote button" width="2048" height="1178" loading="lazy" decoding="async"></div>
               <figcaption>Previous homepage · Separate imagery and service story</figcaption>
             </figure>
-            <figure class="dashmaids-comparison-panel dashmaids-comparison-after">
+            <figure class="dashmaids-comparison-panel dashmaids-comparison-after" data-version="after">
               <div class="dashmaids-comparison-label"><span>02 / Redesign</span><a href="/Images/dashmaids-redesign.webp" target="_blank" rel="noopener noreferrer">Open full size ↗</a></div>
-              <a class="dashmaids-comparison-image" href="/Images/dashmaids-redesign.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the redesigned Dashmaids homepage screenshot at full size"><img src="/Images/dashmaids-redesign.webp" alt="Redesigned Dashmaids homepage with a sunlit living room, integrated service cards, reviews, phone number, and instant-price action" width="2048" height="1182" loading="lazy" decoding="async"></a>
+              <div class="dashmaids-comparison-image"><img src="/Images/dashmaids-redesign.webp" alt="Redesigned Dashmaids homepage with a sunlit living room, integrated service cards, reviews, phone number, and instant-price action" width="2048" height="1182" loading="lazy" decoding="async"></div>
               <figcaption>Redesigned homepage · One view of the full-site redesign</figcaption>
             </figure>
           </div>
