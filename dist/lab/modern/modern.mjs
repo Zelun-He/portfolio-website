@@ -50,8 +50,10 @@ async function enhanceGallery() {
   const ease = value => { value=clamp(value); return value*value*(3-2*value); };
   const accent = stage.querySelector('.work-title-accent');
   const accentText = accent.textContent;
-  const letters = [...accentText].map(character => {
+  const letters = [...accentText].map((character,index) => {
     const span=document.createElement('span');span.className='work-title-char';
+    if (character !== ' ') span.dataset.char=character;
+    span.style.setProperty('--spark-drift',`${((index*7)%5-2)*.07}em`);
     span.textContent=character;span.setAttribute('aria-hidden','true');return span;
   });
   accent.setAttribute('aria-label',accentText);accent.replaceChildren(...letters);
@@ -94,7 +96,14 @@ async function enhanceGallery() {
     stage.style.setProperty('--gallery-expand',String(handoff));
     stage.style.setProperty('--work-rise',String(ease((travel/height+.55)/.55)));
     const writing=clamp((travel/height+.04)/.57);
-    letters.forEach((letter,index)=>letter.style.setProperty('--letter-reveal',String(ease(writing*(letters.length+2)-index))));
+    letters.forEach((letter,index)=>{
+      const phase=clamp(writing*(letters.length+2)-index);
+      const flare=Math.sin(Math.PI*phase);
+      letter.style.setProperty('--letter-reveal',String(ease(phase)));
+      letter.style.setProperty('--letter-visibility',String(clamp(phase*5)));
+      letter.style.setProperty('--letter-heat',String(flare*flare));
+      letter.style.setProperty('--letter-spark',String(flare**4));
+    });
     const front=ease((travel/height-.72)/.65)*(1-ease(handoff*3));
     stage.style.setProperty('--work-front',String(front));
     const frontVisible=front>.05;
