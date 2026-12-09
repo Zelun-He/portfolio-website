@@ -1,8 +1,6 @@
-const comparison = document.querySelector('.dashmaids-comparison');
-
-if (comparison) {
-  const controls = comparison.querySelector('.dashmaids-comparison-controls');
-  const panels = [...comparison.querySelectorAll('.dashmaids-comparison-panel')];
+for (const comparison of document.querySelectorAll('.case-comparison')) {
+  const controls = comparison.querySelector('.case-comparison-controls');
+  const panels = [...comparison.querySelectorAll('.case-comparison-panel')];
   const imageButtons = new Map();
   const names = { before: 'previous', after: 'redesigned' };
 
@@ -33,8 +31,8 @@ if (comparison) {
     const version = panel.dataset.version;
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'dashmaids-comparison-swap';
-    panel.querySelector('.dashmaids-comparison-image').append(button);
+    button.className = 'case-comparison-swap';
+    panel.querySelector('.case-comparison-image').append(button);
     imageButtons.set(version, button);
     button.addEventListener('click', () => swap(version));
     panel.addEventListener('click', event => {
