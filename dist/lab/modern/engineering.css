@@ -145,10 +145,9 @@
 /* Keep the comparison in the same image column as the other case studies. */
 .case-comparison{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .case-comparison-panel{min-width:0;margin:0;overflow:hidden;background:#f5f5f3;border:1px solid #ddd;border-radius:16px}
-.case-comparison-after{background:#f6f9ff;border-color:#b6d5fd}
 .case-comparison-label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font-size:12px;line-height:1.5}
 .case-comparison-label span{font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#555}
-.case-comparison-after .case-comparison-label span{color:#0967cf}
+.case-comparison-after .case-comparison-label span{color:#b83e0a}
 .case-comparison-label a{color:#555;text-decoration:underline;text-underline-offset:3px}
 .case-comparison-label a:hover{color:#111}
 .case-comparison-image{position:relative;display:block;overflow:hidden;border-top:1px solid #ddd;background:#fff}
