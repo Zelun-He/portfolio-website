@@ -38,6 +38,7 @@
 .project.case-study{display:grid;grid-template-columns:.95fr 1.05fr;align-items:start;gap:5vw;padding-block:60px 70px;border-bottom:1px solid var(--line);max-width:none;scroll-margin-top:0}
 .case-visual{position:sticky;top:130px;min-width:0}
 .case-visual>img{width:100%;height:auto;aspect-ratio:800/461;object-fit:contain;background:#fff;border:1px solid #ddd;border-radius:14px}
+#eastern-asteria .case-visual>img{display:block;aspect-ratio:auto;max-height:none}
 .case-caption{font-size:12px;line-height:1.5;color:#626262;margin-top:14px}
 .case-flow{display:flex;flex-wrap:wrap;list-style:none;padding:20px 0 0;margin:0;gap:8px;align-items:center}
 .case-flow li{font-size:12px;line-height:1.5;border:1px solid #ccc;padding:8px 12px;border-radius:100px;white-space:nowrap}
