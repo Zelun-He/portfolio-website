@@ -112,56 +112,46 @@
     <section class="case-studies section-pad" id="engineering-notes" tabindex="-1" data-surface="light" aria-labelledby="cases-title">
       <div class="case-section-heading"><p class="eyebrow">Engineering case studies</p><h2 id="cases-title">The decisions<br><span>behind the work.</span></h2><p>Client platforms, applied AI, and the systems that keep them working.</p></div>
       <nav class="case-index" aria-label="Jump to an engineering case study">
-        <a href="#scribsy"><span>01 / Applied AI</span><strong>Scribsy</strong><i aria-hidden="true">↗</i></a>
-        <a href="#eastern-asteria"><span>02 / Client website</span><strong>Eastern Asteria</strong><i aria-hidden="true">↗</i></a>
-        <a href="#holcomb-tree-service"><span>03 / Client website</span><strong>Holcomb Tree Service</strong><i aria-hidden="true">↗</i></a>
-        <a href="#dashmaids"><span>04 / Full-site redesign</span><strong>Dashmaids</strong><i aria-hidden="true">↗</i></a>
+        <a href="#dashmaids"><span>01 / Full-site redesign</span><strong>Dashmaids</strong><i aria-hidden="true">↗</i></a>
+        <a href="#holcomb-tree-service"><span>02 / Client website</span><strong>Holcomb Tree Service</strong><i aria-hidden="true">↗</i></a>
+        <a href="#eastern-asteria"><span>03 / Client website</span><strong>Eastern Asteria</strong><i aria-hidden="true">↗</i></a>
+        <a href="#scribsy"><span>04 / Applied AI</span><strong>Scribsy</strong><i aria-hidden="true">↗</i></a>
       </nav>
       <div class="case-study-list" id="project-index">
-        <article class="project case-study" id="scribsy" data-gallery-image="/Images/scribsy-fictional-visit.jpg" data-gallery-order="3" data-type="Clinical documentation / N-of-1 AI" data-link-label="Try a sample visit">
+        <article class="project case-study dashmaids-study" id="dashmaids" data-gallery-image="/Images/dashmaids-redesign.webp" data-gallery-order="0" data-type="Website redesign / Arrows Up" data-link-label="View redesigned homepage">
           <header class="case-intro">
-            <p class="eyebrow">01 / Applied AI · Internship</p><h3>Scribsy</h3>
-            <p class="case-role"><strong class="case-company">N-of-1 AI</strong><span class="case-job">Software Engineering Intern</span><span class="case-period"><time datetime="2025-06">June</time> — <time datetime="2025-08">August 2025</time></span></p>
-            <p class="project-description">I built the audio transcription, structured SOAP generation, and note-management workflow for a clinical documentation application.</p>
+            <p class="eyebrow">01 / Full-site redesign · Professional project</p><h3>Dashmaids</h3>
+            <p class="case-role"><strong class="case-company">Arrows Up</strong><span class="case-job">Software Engineer</span><span class="case-scope">Full-site redesign</span></p>
+            <p class="project-description">I redesigned the Dashmaids website end to end, creating a more cohesive way to explore cleaning services and request an instant price. These homepage captures show one part of the broader redesign.</p>
           </header>
-          <div class="case-visual"><img src="/Images/scribsy-fictional-visit.jpg" alt="Scribsy fictional sample visit showing a transcript beside populated Subjective, Objective, Assessment, and Plan sections" width="1355" height="1095" loading="lazy" decoding="async"><p class="case-caption">Fictional sample visit · Transcript and SOAP draft <a class="case-capture-link" href="/Images/scribsy-fictional-visit.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-resolution Scribsy fictional sample screenshot">View full size ↗</a></p><ol class="case-flow" aria-label="Scribsy workflow"><li>Audio</li><li>Transcript</li><li>SOAP draft</li><li>Review</li></ol></div>
-          <div class="case-body">
-            <div class="case-notes"><div><h4>The problem</h4><p>Turn a recorded conversation into an organized draft that a practitioner can inspect and edit.</p></div><div><h4>My contribution</h4><p>Connected audio processing, structured note generation, and a Next.js review interface through FastAPI endpoints.</p></div></div>
-            <div class="case-decision"><p class="eyebrow">Key engineering decision</p><h4>Make the generated note a reviewable draft.</h4><p>Keep the transcript and structured SOAP sections available in the review workflow, so the practitioner can check and revise the output before exporting it.</p></div>
-            
-            <section class="case-proof" aria-labelledby="scribsy-evidence-title">
-              <p class="eyebrow">Inspect the result</p><h4 id="scribsy-evidence-title">Edit a sample. Check the exported note.</h4>
-              <p>The fictional sample visit makes the review workflow available without an account or a live AI request.</p>
-              <ol class="case-review-steps"><li>Edit the Plan section in the sample visit.</li><li>Choose “Save sample changes,” then “Approve &amp; export.”</li><li>Open the PDF and check that your edit appears in the Plan.</li></ol>
-              <div class="case-evidence-links"><a class="text-link" href="https://github.com/Zelun-He/Scribsy/blob/b6f572765efbd0a304a13ec00a6cf0f0a5d36d62/tests/test_dashboard_workflow.py" target="_blank" rel="noopener noreferrer">Inspect workflow tests ↗</a><a class="text-link" href="https://github.com/Zelun-He/Scribsy/blob/b6f572765efbd0a304a13ec00a6cf0f0a5d36d62/tests/test_note_pdf.py" target="_blank" rel="noopener noreferrer">Inspect PDF tests ↗</a></div>
-            </section>
-            <details class="case-depth"><summary>Architecture &amp; implementation <span aria-hidden="true">+</span></summary><div class="case-depth-body"><dl><div><dt>Structure</dt><dd>Whisper transcription feeds a separate summarization service. The response separates subjective, objective, assessment, and plan fields instead of returning an unstructured paragraph.</dd></div><div><dt>API behavior</dt><dd>The backend separates upload endpoints, transcription, summarization, note schemas, and CRUD operations. Invalid audio and processing failures return explicit errors.</dd></div><div><dt>Public demonstration</dt><dd>The sample visit uses fictional content. Editing and PDF export can be explored without an account or a live AI request.</dd></div><div><dt>Inspectable test coverage</dt><dd>API workflow tests exercise saved SOAP corrections, account isolation and finalization locks. PDF tests extract generated text to check section content, record status and long-note pagination.</dd></div><div><dt>Validation scope</dt><dd>The workflow suite substitutes model responses to isolate application behavior. Clinical accuracy and time saved require separate measurement.</dd></div></dl></div></details>
-            <p class="case-outcome"><span>Delivered</span>A review workflow that preserves edited SOAP sections, locks finalized records, and exports structured notes as PDFs.</p>
-            <p class="project-stack">Next.js · FastAPI · Whisper · Structured SOAP output</p>
-            <div class="case-actions"><a class="text-link project-link" href="https://scribsy.vercel.app/sample-visit" target="_blank" rel="noopener noreferrer">Try a sample visit ↗</a><a class="text-link" href="https://github.com/Zelun-He/Scribsy" target="_blank" rel="noopener noreferrer">View code ↗</a></div>
-            <p class="case-demo-note">No signup · Fictional sample · Edit a draft and export a PDF</p>
+          <div class="case-visual case-comparison" role="group" aria-label="Dashmaids homepage before and after the redesign">
+            <div class="case-comparison-controls" hidden>
+              <p>Compare the homepages <span>· Click either image to swap</span></p>
+              <div role="group" aria-label="Choose the front image"><button type="button" data-compare-view="before" aria-pressed="false">Before</button><button type="button" data-compare-view="after" aria-pressed="true">Redesign</button></div>
+              <span class="sr-only" role="status" aria-live="polite"></span>
+            </div>
+            <figure class="case-comparison-panel" data-version="before">
+              <div class="case-comparison-label"><span>01 / Before</span><a href="/Images/dashmaids-before.webp" target="_blank" rel="noopener noreferrer">Open full size ↗</a></div>
+              <div class="case-comparison-image"><img src="/Images/dashmaids-before.webp" alt="Previous Dashmaids homepage with a text-heavy hero, a family photo collage, and a separate quote button" width="2048" height="1178" loading="lazy" decoding="async"></div>
+              <figcaption>Previous homepage · Separate imagery and service story</figcaption>
+            </figure>
+            <figure class="case-comparison-panel case-comparison-after" data-version="after">
+              <div class="case-comparison-label"><span>02 / Redesign</span><a href="/Images/dashmaids-redesign.webp" target="_blank" rel="noopener noreferrer">Open full size ↗</a></div>
+              <div class="case-comparison-image"><img src="/Images/dashmaids-redesign.webp" alt="Redesigned Dashmaids homepage with a sunlit living room, integrated service cards, reviews, phone number, and instant-price action" width="2048" height="1182" loading="lazy" decoding="async"></div>
+              <figcaption>Redesigned homepage · One view of the full-site redesign</figcaption>
+            </figure>
           </div>
-        </article>
-
-
-        <article class="project case-study" id="eastern-asteria" data-gallery-image="/Images/eastern-asteria-home.webp" data-gallery-order="1" data-type="Brand website / Arrows Up" data-link-label="Visit the website">
-          <header class="case-intro">
-            <p class="eyebrow">02 / Client website · Professional work</p><h3>Eastern Asteria</h3>
-            <p class="case-role"><strong class="case-company">Arrows Up</strong><span class="case-job">Software Engineer</span><span class="case-scope">Client website</span></p>
-            <p class="project-description">Corporate website for Eastern Asteria and its Deep Thrill coffee brand.</p>
-          </header>
-          <div class="case-visual"><img src="/Images/eastern-asteria-home.webp" alt="Eastern Asteria homepage with coffee fields and the heading From Source to Sip" width="2048" height="1138" loading="lazy" decoding="async"><p class="case-caption">Eastern Asteria · Corporate and coffee brand website</p><ol class="case-flow" aria-label="Eastern Asteria business areas"><li>Coffee sourcing</li><li>Deep Thrill</li><li>Hospitality</li><li>Technology</li></ol></div>
           <div class="case-body">
-            <div class="case-notes"><div><h4>Constraint</h4><p>Coffee-brand content shares a site with company and investor information.</p></div><div><h4>My responsibility</h4><p>Built responsive corporate and coffee-brand pages as part of the Arrows Up team.</p></div></div>
-            <div class="case-decision"><p class="eyebrow">Implementation decision</p><h4 id="eastern-evidence-title">Give coffee and corporate content distinct header entries.</h4><p>The header names Our Coffee, Deep Thrill, and Investors directly, making each content area visible before a visitor scrolls.</p></div>
-            <p class="project-stack">Responsive layouts · Navigation</p>
-            <div class="case-actions"><a class="text-link project-link" href="https://www.easternasteriainc.com/" target="_blank" rel="noopener noreferrer">Visit the website ↗</a><a class="text-link" href="/Images/eastern-asteria-home.webp" target="_blank" rel="noopener noreferrer">View full-size capture ↗</a><a class="text-link" href="#experience">My role at Arrows Up ↗</a></div>
+            <div class="case-notes"><div><h4>The challenge</h4><p>Give the cleaning services, local credibility, and path to pricing a clearer place within the site.</p></div><div><h4>My contribution</h4><p>Redesigned the entire website, including its page layouts and service presentation, with a consistent visual direction. The homepage shown here brings the room, reviews, and service choices together.</p></div></div>
+            <div class="case-decision"><p class="eyebrow">Design decision</p><h4>Let the home carry the opening message.</h4><p>The redesigned homepage opens with a lived-in room instead of a collage, with service choices, reviews, phone contact, and instant pricing in view. It sets the visual direction for the rest of the site.</p></div>
+            <p class="project-stack">Full-site redesign · Service discovery · Visual direction</p>
+            <div class="case-actions"><a class="text-link project-link" href="/Images/dashmaids-redesign.webp" target="_blank" rel="noopener noreferrer">View redesigned homepage ↗</a><a class="text-link" href="/Images/dashmaids-before.webp" target="_blank" rel="noopener noreferrer">View the previous homepage ↗</a><a class="text-link" href="#experience">My role at Arrows Up ↗</a></div>
           </div>
         </article>
 
         <article class="project case-study" id="holcomb-tree-service" data-gallery-image="/holcomb-tree-service.webp" data-gallery-order="2" data-type="Client website / Arrows Up" data-link-label="Visit Holcomb website">
           <header class="case-intro" id="arrows-up">
-            <p class="eyebrow">03 / Client website · Professional project</p><h3>Holcomb Tree Service</h3>
+            <p class="eyebrow">02 / Client website · Professional project</p><h3>Holcomb Tree Service</h3>
             <p class="case-role"><strong class="case-company">Arrows Up</strong><span class="case-job">Software Engineer</span><span class="case-scope">Client website rebuild</span></p>
             <p class="project-description">SvelteKit website rebuild for a Dallas tree-care business.</p>
           </header>
@@ -193,34 +183,43 @@
           </div>
         </article>
 
-        <article class="project case-study dashmaids-study" id="dashmaids" data-gallery-image="/Images/dashmaids-redesign.webp" data-gallery-order="0" data-type="Website redesign / Arrows Up" data-link-label="View redesigned homepage">
+        <article class="project case-study" id="eastern-asteria" data-gallery-image="/Images/eastern-asteria-home.webp" data-gallery-order="1" data-type="Brand website / Arrows Up" data-link-label="Visit the website">
           <header class="case-intro">
-            <p class="eyebrow">04 / Full-site redesign · Professional project</p><h3>Dashmaids</h3>
-            <p class="case-role"><strong class="case-company">Arrows Up</strong><span class="case-job">Software Engineer</span><span class="case-scope">Full-site redesign</span></p>
-            <p class="project-description">I redesigned the Dashmaids website end to end, creating a more cohesive way to explore cleaning services and request an instant price. These homepage captures show one part of the broader redesign.</p>
+            <p class="eyebrow">03 / Client website · Professional work</p><h3>Eastern Asteria</h3>
+            <p class="case-role"><strong class="case-company">Arrows Up</strong><span class="case-job">Software Engineer</span><span class="case-scope">Client website</span></p>
+            <p class="project-description">Corporate website for Eastern Asteria and its Deep Thrill coffee brand.</p>
           </header>
-          <div class="case-visual case-comparison" role="group" aria-label="Dashmaids homepage before and after the redesign">
-            <div class="case-comparison-controls" hidden>
-              <p>Compare the homepages <span>· Click either image to swap</span></p>
-              <div role="group" aria-label="Choose the front image"><button type="button" data-compare-view="before" aria-pressed="false">Before</button><button type="button" data-compare-view="after" aria-pressed="true">Redesign</button></div>
-              <span class="sr-only" role="status" aria-live="polite"></span>
-            </div>
-            <figure class="case-comparison-panel" data-version="before">
-              <div class="case-comparison-label"><span>01 / Before</span><a href="/Images/dashmaids-before.webp" target="_blank" rel="noopener noreferrer">Open full size ↗</a></div>
-              <div class="case-comparison-image"><img src="/Images/dashmaids-before.webp" alt="Previous Dashmaids homepage with a text-heavy hero, a family photo collage, and a separate quote button" width="2048" height="1178" loading="lazy" decoding="async"></div>
-              <figcaption>Previous homepage · Separate imagery and service story</figcaption>
-            </figure>
-            <figure class="case-comparison-panel case-comparison-after" data-version="after">
-              <div class="case-comparison-label"><span>02 / Redesign</span><a href="/Images/dashmaids-redesign.webp" target="_blank" rel="noopener noreferrer">Open full size ↗</a></div>
-              <div class="case-comparison-image"><img src="/Images/dashmaids-redesign.webp" alt="Redesigned Dashmaids homepage with a sunlit living room, integrated service cards, reviews, phone number, and instant-price action" width="2048" height="1182" loading="lazy" decoding="async"></div>
-              <figcaption>Redesigned homepage · One view of the full-site redesign</figcaption>
-            </figure>
-          </div>
+          <div class="case-visual"><img src="/Images/eastern-asteria-home.webp" alt="Eastern Asteria homepage with coffee fields and the heading From Source to Sip" width="2048" height="1138" loading="lazy" decoding="async"><p class="case-caption">Eastern Asteria · Corporate and coffee brand website</p><ol class="case-flow" aria-label="Eastern Asteria business areas"><li>Coffee sourcing</li><li>Deep Thrill</li><li>Hospitality</li><li>Technology</li></ol></div>
           <div class="case-body">
-            <div class="case-notes"><div><h4>The challenge</h4><p>Give the cleaning services, local credibility, and path to pricing a clearer place within the site.</p></div><div><h4>My contribution</h4><p>Redesigned the entire website, including its page layouts and service presentation, with a consistent visual direction. The homepage shown here brings the room, reviews, and service choices together.</p></div></div>
-            <div class="case-decision"><p class="eyebrow">Design decision</p><h4>Let the home carry the opening message.</h4><p>The redesigned homepage opens with a lived-in room instead of a collage, with service choices, reviews, phone contact, and instant pricing in view. It sets the visual direction for the rest of the site.</p></div>
-            <p class="project-stack">Full-site redesign · Service discovery · Visual direction</p>
-            <div class="case-actions"><a class="text-link project-link" href="/Images/dashmaids-redesign.webp" target="_blank" rel="noopener noreferrer">View redesigned homepage ↗</a><a class="text-link" href="/Images/dashmaids-before.webp" target="_blank" rel="noopener noreferrer">View the previous homepage ↗</a><a class="text-link" href="#experience">My role at Arrows Up ↗</a></div>
+            <div class="case-notes"><div><h4>Constraint</h4><p>Coffee-brand content shares a site with company and investor information.</p></div><div><h4>My responsibility</h4><p>Built responsive corporate and coffee-brand pages as part of the Arrows Up team.</p></div></div>
+            <div class="case-decision"><p class="eyebrow">Implementation decision</p><h4 id="eastern-evidence-title">Give coffee and corporate content distinct header entries.</h4><p>The header names Our Coffee, Deep Thrill, and Investors directly, making each content area visible before a visitor scrolls.</p></div>
+            <p class="project-stack">Responsive layouts · Navigation</p>
+            <div class="case-actions"><a class="text-link project-link" href="https://www.easternasteriainc.com/" target="_blank" rel="noopener noreferrer">Visit the website ↗</a><a class="text-link" href="/Images/eastern-asteria-home.webp" target="_blank" rel="noopener noreferrer">View full-size capture ↗</a><a class="text-link" href="#experience">My role at Arrows Up ↗</a></div>
+          </div>
+        </article>
+
+        <article class="project case-study" id="scribsy" data-gallery-image="/Images/scribsy-fictional-visit.jpg" data-gallery-order="3" data-type="Clinical documentation / N-of-1 AI" data-link-label="Try a sample visit">
+          <header class="case-intro">
+            <p class="eyebrow">04 / Applied AI · Internship</p><h3>Scribsy</h3>
+            <p class="case-role"><strong class="case-company">N-of-1 AI</strong><span class="case-job">Software Engineering Intern</span><span class="case-period"><time datetime="2025-06">June</time> — <time datetime="2025-08">August 2025</time></span></p>
+            <p class="project-description">I built the audio transcription, structured SOAP generation, and note-management workflow for a clinical documentation application.</p>
+          </header>
+          <div class="case-visual"><img src="/Images/scribsy-fictional-visit.jpg" alt="Scribsy fictional sample visit showing a transcript beside populated Subjective, Objective, Assessment, and Plan sections" width="1355" height="1095" loading="lazy" decoding="async"><p class="case-caption">Fictional sample visit · Transcript and SOAP draft <a class="case-capture-link" href="/Images/scribsy-fictional-visit.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open the full-resolution Scribsy fictional sample screenshot">View full size ↗</a></p><ol class="case-flow" aria-label="Scribsy workflow"><li>Audio</li><li>Transcript</li><li>SOAP draft</li><li>Review</li></ol></div>
+          <div class="case-body">
+            <div class="case-notes"><div><h4>The problem</h4><p>Turn a recorded conversation into an organized draft that a practitioner can inspect and edit.</p></div><div><h4>My contribution</h4><p>Connected audio processing, structured note generation, and a Next.js review interface through FastAPI endpoints.</p></div></div>
+            <div class="case-decision"><p class="eyebrow">Key engineering decision</p><h4>Make the generated note a reviewable draft.</h4><p>Keep the transcript and structured SOAP sections available in the review workflow, so the practitioner can check and revise the output before exporting it.</p></div>
+
+            <section class="case-proof" aria-labelledby="scribsy-evidence-title">
+              <p class="eyebrow">Inspect the result</p><h4 id="scribsy-evidence-title">Edit a sample. Check the exported note.</h4>
+              <p>The fictional sample visit makes the review workflow available without an account or a live AI request.</p>
+              <ol class="case-review-steps"><li>Edit the Plan section in the sample visit.</li><li>Choose “Save sample changes,” then “Approve &amp; export.”</li><li>Open the PDF and check that your edit appears in the Plan.</li></ol>
+              <div class="case-evidence-links"><a class="text-link" href="https://github.com/Zelun-He/Scribsy/blob/b6f572765efbd0a304a13ec00a6cf0f0a5d36d62/tests/test_dashboard_workflow.py" target="_blank" rel="noopener noreferrer">Inspect workflow tests ↗</a><a class="text-link" href="https://github.com/Zelun-He/Scribsy/blob/b6f572765efbd0a304a13ec00a6cf0f0a5d36d62/tests/test_note_pdf.py" target="_blank" rel="noopener noreferrer">Inspect PDF tests ↗</a></div>
+            </section>
+            <details class="case-depth"><summary>Architecture &amp; implementation <span aria-hidden="true">+</span></summary><div class="case-depth-body"><dl><div><dt>Structure</dt><dd>Whisper transcription feeds a separate summarization service. The response separates subjective, objective, assessment, and plan fields instead of returning an unstructured paragraph.</dd></div><div><dt>API behavior</dt><dd>The backend separates upload endpoints, transcription, summarization, note schemas, and CRUD operations. Invalid audio and processing failures return explicit errors.</dd></div><div><dt>Public demonstration</dt><dd>The sample visit uses fictional content. Editing and PDF export can be explored without an account or a live AI request.</dd></div><div><dt>Inspectable test coverage</dt><dd>API workflow tests exercise saved SOAP corrections, account isolation and finalization locks. PDF tests extract generated text to check section content, record status and long-note pagination.</dd></div><div><dt>Validation scope</dt><dd>The workflow suite substitutes model responses to isolate application behavior. Clinical accuracy and time saved require separate measurement.</dd></div></dl></div></details>
+            <p class="case-outcome"><span>Delivered</span>A review workflow that preserves edited SOAP sections, locks finalized records, and exports structured notes as PDFs.</p>
+            <p class="project-stack">Next.js · FastAPI · Whisper · Structured SOAP output</p>
+            <div class="case-actions"><a class="text-link project-link" href="https://scribsy.vercel.app/sample-visit" target="_blank" rel="noopener noreferrer">Try a sample visit ↗</a><a class="text-link" href="https://github.com/Zelun-He/Scribsy" target="_blank" rel="noopener noreferrer">View code ↗</a></div>
+            <p class="case-demo-note">No signup · Fictional sample · Edit a draft and export a PDF</p>
           </div>
         </article>
       </div>
