@@ -159,12 +159,12 @@
 .case-comparison-controls p span{color:#777}
 .case-comparison-controls>div{display:flex;gap:5px;padding:4px;background:#ededeb;border:1px solid #ddd;border-radius:100px}
 .case-comparison-controls button{border:0;border-radius:100px;background:transparent;color:#444;padding:10px 18px;min-height:42px;font:inherit;font-size:13px;cursor:pointer}
-.case-comparison-controls button[aria-pressed="true"]{background:#176fd7;color:#fff;box-shadow:0 2px 8px #186aca33}
-.case-comparison-controls button:focus-visible,.case-comparison-label a:focus-visible{outline:3px solid #176fd7;outline-offset:3px}
+.case-comparison-controls button[aria-pressed="true"]{background:var(--accent);color:#111;box-shadow:0 2px 8px #ff4d0033}
+.case-comparison-controls button:focus-visible,.case-comparison-label a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .case-comparison[data-enhanced] .case-comparison-panel{grid-column:1;grid-row:2;position:relative;z-index:1;transform:rotate(-.7deg);filter:saturate(.8);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s ease,filter .55s ease}
 .case-comparison[data-enhanced] .case-comparison-panel[data-state="active"]{z-index:2;transform:translate(var(--stack-shift),var(--stack-drop)) rotate(0);filter:none;box-shadow:0 22px 55px #20202028}
 .case-comparison-swap{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
-.case-comparison-swap:focus-visible{outline:4px solid #176fd7;outline-offset:-5px;border-radius:8px}
+.case-comparison-swap:focus-visible{outline:4px solid var(--accent);outline-offset:-5px;border-radius:8px}
 @media(max-width:450px){.case-comparison-panel{padding:10px}.case-comparison-label{flex-wrap:wrap}.case-comparison[data-enhanced]{--stack-shift:18px;--stack-drop:28px}.case-comparison[data-enhanced] .case-comparison-controls{padding-bottom:18px}.case-comparison-controls p{font-size:12px}.case-comparison-controls p span{display:none}.case-comparison-controls button{padding:8px 13px;min-height:38px}}
 @media(prefers-reduced-motion:reduce){.case-comparison[data-enhanced] .case-comparison-panel{transition:none}}
 @media print{.case-comparison[data-enhanced]{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0}.case-comparison[data-enhanced] .case-comparison-panel{grid-column:auto;grid-row:auto;transform:none!important;filter:none;box-shadow:none}.case-comparison[data-enhanced] .case-comparison-controls,.case-comparison-swap{display:none!important}}
