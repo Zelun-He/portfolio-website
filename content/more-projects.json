@@ -146,10 +146,10 @@
       }
     ],
     "image": {
-      "src": "/Images/translation.png",
+      "src": "/translation-screen.webp",
       "alt": "Android speech translation interface",
-      "width": 756,
-      "height": 1216
+      "width": 853,
+      "height": 1844
     }
   },
   {
